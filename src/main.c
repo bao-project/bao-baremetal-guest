@@ -50,8 +50,6 @@ void main(void)
         irq_set_handler(UART_IRQ_ID, uart_rx_handler);
         irq_set_handler(TIMER_IRQ_ID, timer_handler);
 
-        uart_enable_rxirq();
-
         timer_set(TIMER_INTERVAL);
         irq_enable(TIMER_IRQ_ID);
         irq_set_prio(TIMER_IRQ_ID, TIMER_IRQ_PRIO);
@@ -59,6 +57,7 @@ void main(void)
         irq_enable(UART_IRQ_ID);
         irq_set_prio(UART_IRQ_ID, UART_IRQ_PRIO);
 
+        uart_enable_rxirq();
         timer_enable();
 
         master_done = true;
