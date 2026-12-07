@@ -110,6 +110,8 @@ static spinlock_t init_lock = SPINLOCK_INITVAL;
 
 __attribute__((weak)) void _init()
 {
+    arch_init();
+
     spin_lock(&init_lock);
     if (!init_done && cpu_is_master()) {
         uart_init();
@@ -117,8 +119,6 @@ __attribute__((weak)) void _init()
     }
     spin_unlock(&init_lock);
     while (!init_done) { }
-
-    arch_init();
 
     int ret = main();
     _exit(ret);
